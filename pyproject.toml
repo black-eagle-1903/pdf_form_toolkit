@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pdf-form-toolkit"
+version = "0.3.0"
+description = "Inspect, repair AcroForm radio appearance streams, and sign PDF forms (CLI + PySide6 GUI)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+    "pikepdf>=8.0.0",
+    "pymupdf>=1.24.0",
+    "Pillow>=10.0.0",
+    "PySide6>=6.6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+pdf-form-toolkit = "pdf_form_toolkit.cli:main"
+pdf-form-toolkit-gui = "pdf_form_toolkit.gui:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
